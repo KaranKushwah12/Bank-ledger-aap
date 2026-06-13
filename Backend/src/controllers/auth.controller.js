@@ -1,6 +1,7 @@
 const userModel = require("../models/user.model");
 const jwt = require("jsonwebtoken");
 const ENV = require("../lib/env");
+const emailService = require("../services/email.service");
 
 //js doc mommnetation
 /**
@@ -33,8 +34,9 @@ const userRegisterController = async (req, res) => {
 
   res.cookie("token", token);
 
+  
   res.status(201).json({
-    massage: "User created successfully",
+    message: "User created successfully",
     user: {
       _id: user._id,
       email: user.email,
@@ -42,6 +44,9 @@ const userRegisterController = async (req, res) => {
     },
     token,
   });
+
+  await emailService.sendRegistrationEmail(user.email, user.name);
+
 };
 
 /**
